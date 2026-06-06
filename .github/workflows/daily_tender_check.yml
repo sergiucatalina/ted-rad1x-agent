@@ -2,9 +2,12 @@ name: Daily TED Tender Check
 
 on:
   schedule:
-    # Runs at 08:00 UTC every day (11:00 Romania time in winter, 10:00 summer)
+    # Runs at 08:00 UTC every day (11:00 Romania time)
     - cron: '0 8 * * *'
   workflow_dispatch: # Allows manual trigger from the Actions tab
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   check-tenders:
